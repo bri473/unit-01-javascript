@@ -103,3 +103,105 @@ function checkKey(event){
     nextCard();
   }
 }
+//checkpoint 4
+
+let gotIt = 0
+let missed=0
+
+function startApp(){
+  showCount();
+  updateScore();
+}
+
+function getRandom(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function shuffleCard(){
+current= getRandom(0,cards.length-1)
+  showCard();
+}
+
+function updateScore(){
+  const total= gotIt + missed;
+}
+if (total===0){
+  scoreMsg.textContent = "No cards scored yet"
+}
+else {
+ const percent = (gotIt / total) * 100;
+    let feedback = "";
+
+    if (percent >= 90) {
+      feedback = "Exam ready!";
+    } else if (percent >= 70) {
+      feedback = "Almost there! Keep flipping.";
+    } else {
+      feedback = "Flip your missed cards again.";
+    }
+
+    scoreMsg.textContent = `{gotIt} of {total} correct ({percent.toFixed(1)}%) - {feedback}`;
+  }
+
+  function markGot() {
+  gotIt += 1;
+  updateScore();
+  nextCard();
+}
+
+function markMissed() {
+  missed += 1;
+  updateScore();
+  nextCard();
+}
+
+function resetScore() {
+  if (confirm("Reset your score to 0?")) {
+    gotIt = 0;
+    missed = 0;
+    updateScore();
+  }
+}
+function showCountdown() { let today = new Date(); today.setHours(0, 0, 0, 0);
+   let examDay = new Date(EXAM_DATE); examDay.setHours(0, 0, 0, 0); 
+   let examDateText = examDay.toLocaleDateString("en-US"); 
+   let days = Math.ceil((examDay - today) / (1000 * 60 * 60 * 24)); 
+
+   if (days <= 0) { document.getElementById("countdown").textContent = "Exam day is here (" + examDateText + "). You've got this!"; }
+
+    else { document.getElementById("countdown").textContent = days + " days until exam day (" + examDateText + ")"; } }
+
+//checkpoint 5
+
+function renderList() { let list = document.getElementById("cardList"); list.innerHTML = ""; 
+
+  for (let i = 0; i < deck.length; i++) 
+
+  { let item = document.createElement("li"); item.textContent = deck[i].question + " [" + deck[i].objective + "]"; list.appendChild(item); }
+
+   document.getElementById("cardCount").textContent = deck.length; } 
+
+    { let search = document.getElementById("searchBox").value.trim().toLowerCase();
+
+       let list = document.getElementById("cardList"); }
+
+      let items = list.getElementsByTagName("li"); let count = 0; 
+
+      for (let i = 0; i < items.length; i++)
+
+         { let question = deck[i].question.toLowerCase();
+
+           if (search !== "" && question.includes(search)) 
+
+          { items[i].className = "match"; count++; }
+
+           else { items[i].className = ""; } } 
+
+           if (search === "") {
+            document.getElementById("searchMsg").textContent = "";
+           }
+           else { document.getElementById("searchMsg").textContent= 
+                  count + ' card(s) match "'+ search + '"'; }
+
+        //checkpoint 6 
+        
